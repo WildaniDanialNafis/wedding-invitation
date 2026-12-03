@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" role="img" aria-labelledby="title description">
+  <title id="title">Placeholder foto</title>
+  <desc id="description">Tempat sementara untuk foto undangan pernikahan.</desc>
+  <rect width="900" height="700" fill="#eeeeee" />
+  <circle cx="450" cy="245" r="105" fill="#c7c7c7" />
+  <path d="M190 650c24-150 122-235 260-235s236 85 260 235" fill="#c7c7c7" />
+</svg>

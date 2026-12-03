@@ -1,0 +1,655 @@
+@layer components {
+  .device-shell {
+    position: relative;
+    isolation: isolate;
+    min-height: 100svh;
+    background: var(--surface-paper);
+  }
+
+  .device-shell__page {
+    position: relative;
+    z-index: var(--layer-content);
+    width: 100%;
+    min-height: 100svh;
+    margin-inline: auto;
+    background: var(--surface-paper);
+  }
+
+  .mobile-shell,
+  .tablet-shell,
+  .desktop-shell {
+    position: absolute;
+    z-index: var(--layer-shell-chrome);
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .tablet-shell,
+  .desktop-shell {
+    display: none;
+  }
+
+  .mobile-shell__edge {
+    position: absolute;
+    right: 0;
+    left: 0;
+    height: 1px;
+    background: var(--border-gold-soft);
+    opacity: 0.6;
+  }
+
+  .mobile-shell__edge--top {
+    top: 0;
+  }
+
+  .mobile-shell__edge--bottom {
+    bottom: 0;
+  }
+
+  /* Tablet: a restrained folio frame, with ornament kept outside the reading area. */
+  @media (min-width: 600px) and (max-width: 1023px) {
+    .device-shell {
+      padding: clamp(1.25rem, 4vw, 2.5rem);
+      background: var(--surface-canvas);
+    }
+
+    .device-shell__page {
+      width: min(100%, var(--width-tablet));
+      border: var(--border-width-hairline) solid var(--border-gold-strong);
+      outline: var(--border-width-hairline) solid var(--border-gold-soft);
+      outline-offset: 5px;
+      box-shadow: var(--shadow-folio);
+    }
+
+    .mobile-shell {
+      display: none;
+    }
+
+    .tablet-shell {
+      display: block;
+    }
+
+    .tablet-shell__rail {
+      position: absolute;
+      top: 3.5rem;
+      bottom: 3.5rem;
+      width: 0.85rem;
+      background: url("/images/ornaments/batik-parang.svg") center / 0.85rem 8rem repeat-y;
+      opacity: 0.18;
+    }
+
+    .tablet-shell__rail--start {
+      left: max(0.25rem, calc((100% - var(--width-tablet)) / 2 - 1.6rem));
+    }
+
+    .tablet-shell__rail--end {
+      right: max(0.25rem, calc((100% - var(--width-tablet)) / 2 - 1.6rem));
+      transform: scaleX(-1);
+    }
+
+    .cover {
+      min-height: min(54rem, calc(100svh - 4rem));
+      padding-inline: clamp(3rem, 9vw, 5.5rem);
+    }
+
+    .invitation-content__main > section,
+    .invitation-content > footer {
+      padding-inline: clamp(2rem, 6vw, 3.5rem);
+    }
+
+    .mempelai__people {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(1.5rem, 4vw, 2.75rem);
+    }
+
+    .mempelai__figure {
+      max-width: 17rem;
+    }
+
+    .acara__events {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: stretch;
+      gap: 1rem;
+    }
+
+    .acara__event {
+      padding-inline: 1rem;
+    }
+
+    .acara__actions {
+      flex-direction: row;
+    }
+
+    .acara__map-link,
+    .acara__calendar-link {
+      flex-basis: 7.5rem;
+    }
+
+    .galeri__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .galeri__item:first-child {
+      grid-column: span 2;
+    }
+
+    .rsvp__form,
+    .ucapan__form,
+    .ucapan__list {
+      max-width: 38rem;
+    }
+
+    .penutup {
+      padding-bottom: calc(var(--space-24) + var(--space-10)) !important;
+    }
+
+    .bottom-nav {
+      width: min(calc(100% - 4rem), 36rem);
+    }
+
+    .bottom-nav__link {
+      min-height: 3.7rem;
+    }
+
+    .music-player {
+      right: max(1rem, calc((100vw - var(--width-tablet)) / 2 + 0.75rem));
+      bottom: max(1.5rem, env(safe-area-inset-bottom));
+    }
+  }
+
+  /* Compact tablets keep the folio shell but give event details a full reading measure. */
+  @media (min-width: 600px) and (max-width: 839px) {
+    .acara__events {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 34rem;
+    }
+
+    .acara__event {
+      min-height: 0;
+      padding-inline: clamp(1.5rem, 6vw, 2.5rem);
+    }
+  }
+
+  /* Desktop: an editorial spread with side rails and a wide but controlled reading measure. */
+  @media (min-width: 1024px) {
+    .device-shell {
+      padding: clamp(2rem, 4vw, 4rem) clamp(1.5rem, 4vw, 4rem);
+      background: var(--surface-canvas);
+    }
+
+    .device-shell__page {
+      width: min(100%, var(--width-desktop));
+      border: var(--border-width-hairline) solid var(--border-gold-strong);
+      outline: var(--border-width-hairline) solid var(--border-gold-soft);
+      outline-offset: 7px;
+      box-shadow: var(--shadow-folio);
+    }
+
+    .mobile-shell,
+    .tablet-shell {
+      display: none;
+    }
+
+    .desktop-shell {
+      display: block;
+    }
+
+    .desktop-shell__rail {
+      position: absolute;
+      top: 4rem;
+      bottom: 4rem;
+      width: clamp(1.1rem, 2.2vw, 2.4rem);
+      background: url("/images/ornaments/batik-parang.svg") center / 100% 8.5rem repeat-y;
+      opacity: 0.2;
+    }
+
+    .desktop-shell__rail--start {
+      left: clamp(0.25rem, calc((100% - var(--width-desktop)) / 2 - 3.25rem), 16rem);
+    }
+
+    .desktop-shell__rail--end {
+      right: clamp(0.25rem, calc((100% - var(--width-desktop)) / 2 - 3.25rem), 16rem);
+      transform: scaleX(-1);
+    }
+
+    .cover {
+      min-height: min(54rem, calc(100svh - 6rem));
+      margin: 1.25rem;
+      padding: var(--space-24) var(--space-16);
+      background-position: center 2.75rem;
+      background-size: 12rem 1.4rem;
+    }
+
+    .cover__title {
+      max-width: 66rem;
+      font-size: clamp(5rem, 7.2vw, 7.2rem);
+    }
+
+    .cover__eyebrow {
+      font-size: var(--type-lead);
+    }
+
+    .cover__date {
+      margin-top: var(--space-10);
+      font-size: var(--type-small);
+    }
+
+    .cover__recipient {
+      margin-top: var(--space-16);
+    }
+
+    .cover__guest-name {
+      font-size: clamp(1.8rem, 2.4vw, 2.25rem);
+    }
+
+    .cover__open-button {
+      min-width: 12.5rem;
+      min-height: 3.5rem;
+      margin-top: var(--space-10);
+    }
+
+    .invitation-content__main {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: stretch;
+    }
+
+    .invitation-content__main > section {
+      min-width: 0;
+      padding: clamp(var(--space-16), 5vw, var(--space-24)) clamp(var(--space-6), 3.2vw, var(--space-12));
+    }
+
+    .salam,
+    .mempelai,
+    .acara,
+    .countdown {
+      grid-column: 1 / -1;
+    }
+
+    /* Long-form content gets a full editorial row. Each section owns its
+       internal composition instead of being squeezed into arbitrary columns. */
+    .kisah-cinta,
+    .galeri,
+    .rsvp,
+    .ucapan,
+    .hadiah,
+    .protokol {
+      grid-column: 1 / -1;
+    }
+
+    .salam__quote,
+    .salam__invitation {
+      max-width: var(--measure-copy);
+    }
+
+    .mempelai__people {
+      max-width: 54rem;
+      gap: clamp(var(--space-10), 7vw, var(--space-20));
+    }
+
+    .mempelai__figure {
+      max-width: 19rem;
+    }
+
+    .acara__events {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-6);
+    }
+
+    .acara__event {
+      min-height: 22rem;
+      padding: var(--space-8) var(--space-6);
+    }
+
+    .acara__actions {
+      flex-direction: row;
+    }
+
+    .galeri__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    .galeri__item:first-child {
+      grid-column: 1 / -1;
+    }
+
+    .galeri__item:first-child .galeri__image {
+      aspect-ratio: 16 / 9;
+    }
+
+    .hadiah__accounts,
+    .hadiah__delivery {
+      max-width: none;
+    }
+
+    .kisah-cinta {
+      display: grid;
+      grid-template-columns: minmax(14rem, 0.72fr) minmax(0, 1.6fr);
+      align-items: start;
+      column-gap: clamp(var(--space-10), 7vw, var(--space-20));
+      row-gap: 0;
+    }
+
+    .kisah-cinta__title {
+      max-width: 18rem;
+      margin: 0;
+      text-align: left;
+    }
+
+    .kisah-cinta__title::after,
+    .rsvp__title::after {
+      margin-left: 0;
+    }
+
+    .kisah-cinta__timeline {
+      width: 100%;
+      max-width: 62rem;
+      margin: 0;
+      padding: 0;
+      gap: var(--space-10);
+    }
+
+    .kisah-cinta__timeline::before {
+      left: 7.15rem;
+    }
+
+    .kisah-cinta__item::before {
+      top: 0.45rem;
+      left: 6.82rem;
+    }
+
+    .kisah-cinta__story {
+      display: grid;
+      grid-template-columns: 6.15rem minmax(0, 1fr);
+      column-gap: 2rem;
+      row-gap: var(--space-2);
+    }
+
+    .kisah-cinta__year {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      margin: 0;
+      padding-top: 0.12rem;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .kisah-cinta__heading {
+      grid-column: 2;
+      grid-row: 1;
+      margin: 0;
+    }
+
+    .kisah-cinta__description {
+      grid-column: 2;
+      grid-row: 2;
+      max-width: 66ch;
+    }
+
+    .rsvp {
+      display: grid;
+      grid-template-columns: minmax(15rem, 0.78fr) minmax(0, 1.5fr);
+      align-items: start;
+      column-gap: clamp(var(--space-10), 7vw, var(--space-20));
+      row-gap: var(--space-2);
+    }
+
+    .rsvp__title {
+      grid-column: 1;
+      grid-row: 1;
+      margin-bottom: 0;
+      text-align: left;
+    }
+
+    .rsvp__intro {
+      grid-column: 1;
+      grid-row: 2;
+      max-width: 28rem;
+      margin: 0;
+      text-align: left;
+    }
+
+    .rsvp__form {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+      width: 100%;
+      max-width: none;
+      grid-template-columns: minmax(0, 1.2fr) minmax(10rem, 0.8fr);
+      column-gap: var(--space-5);
+      row-gap: var(--space-4);
+      margin: 0;
+    }
+
+    .rsvp__field--name {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .rsvp__field--guests {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .rsvp__attendance {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+
+    .rsvp__submit {
+      grid-column: 1;
+      grid-row: 3;
+      justify-self: start;
+    }
+
+    .rsvp__note {
+      grid-column: 2;
+      grid-row: 3;
+      align-self: center;
+    }
+
+    .rsvp__feedback {
+      grid-column: 1 / -1;
+      grid-row: 4;
+    }
+
+    .ucapan {
+      display: grid;
+      grid-template-columns: minmax(17rem, 0.8fr) minmax(0, 1.35fr);
+      align-items: start;
+      column-gap: clamp(var(--space-10), 6vw, var(--space-16));
+      row-gap: var(--space-5);
+      background: var(--surface-paper-muted);
+    }
+
+    .ucapan__title,
+    .ucapan__intro {
+      grid-column: 1 / -1;
+    }
+
+    .ucapan__title {
+      margin-bottom: 0;
+    }
+
+    .ucapan__intro {
+      max-width: 50rem;
+      margin: 0 auto var(--space-3);
+      text-align: center;
+    }
+
+    .ucapan__form {
+      grid-column: 1;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding-right: clamp(var(--space-5), 3vw, var(--space-8));
+      border-right: var(--border-width-hairline) solid var(--border-gold-soft);
+    }
+
+    .ucapan__list,
+    .ucapan__empty {
+      grid-column: 2;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+    }
+
+    .ucapan__list {
+      gap: 0;
+    }
+
+    .ucapan__item:first-child .ucapan__message {
+      padding-top: 0;
+    }
+
+    .hadiah__detail {
+      grid-template-columns: minmax(7.5rem, 0.8fr) minmax(0, 1.2fr);
+    }
+
+    .protokol__list {
+      max-width: none;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+      align-items: start;
+      column-gap: var(--space-6);
+      row-gap: var(--space-4);
+    }
+
+    .protokol__list > .protokol__item {
+      min-width: 0;
+      padding: var(--space-4) 0 0;
+      border-top: var(--border-width-hairline) solid var(--border-gold-soft);
+    }
+
+    .protokol__note {
+      max-width: 31rem;
+      margin-inline: auto;
+    }
+
+    .protokol__description {
+      max-width: 50ch;
+    }
+    .penutup {
+      padding: var(--space-24) var(--space-16) calc(var(--space-24) + var(--space-12)) !important;
+    }
+
+    .penutup__couple-names {
+      font-size: clamp(2.7rem, 4vw, 3.6rem);
+    }
+
+    .bottom-nav {
+      bottom: max(1.5rem, env(safe-area-inset-bottom));
+      width: min(calc(100% - 5rem), 42rem);
+    }
+
+    .bottom-nav__list {
+      padding: var(--space-2);
+    }
+
+    .bottom-nav__link {
+      min-height: 3.75rem;
+      gap: var(--space-1);
+      font-size: var(--type-caption);
+    }
+
+    .bottom-nav__icon {
+      width: 1.3rem;
+      height: 1.3rem;
+    }
+
+    .music-player {
+      right: max(1.5rem, calc((100vw - var(--width-desktop)) / 2 + 1.25rem));
+      bottom: max(1.5rem, env(safe-area-inset-bottom));
+    }
+  }
+
+  /* Narrow handsets need one reading column and no squeezed labels. */
+  @media (max-width: 599px) {
+    .mempelai__people {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-10);
+    }
+
+    .mempelai__figure {
+      max-width: 15rem;
+    }
+
+    .acara__events {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .acara__actions {
+      flex-direction: column;
+    }
+
+    .acara__map-link,
+    .acara__calendar-link {
+      width: 100%;
+      flex: 1 1 auto;
+    }
+
+    .galeri__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bottom-nav {
+      width: min(calc(100% - 1.5rem), 31rem);
+    }
+
+    .bottom-nav__link {
+      min-height: 3.25rem;
+      gap: 0.15rem;
+      padding-inline: 0.15rem;
+      font-size: clamp(0.64rem, 2.55vw, 0.72rem);
+    }
+
+    .bottom-nav__icon {
+      width: 1.1rem;
+      height: 1.1rem;
+    }
+
+    .music-player {
+      right: 1rem;
+      bottom: calc(var(--navigation-height) + 1.25rem + env(safe-area-inset-bottom));
+    }
+
+    .penutup {
+      padding-bottom: calc(var(--space-24) + var(--space-10)) !important;
+    }
+  }
+
+  @media (max-width: 359px) {
+    .invitation-content__main > section,
+    .invitation-content > footer {
+      padding-inline: 1rem;
+    }
+
+    .cover {
+      padding-inline: 1.25rem;
+    }
+
+    .rsvp__attendance {
+      gap: 0.25rem;
+    }
+
+    .rsvp__radio-label {
+      padding-inline: 0.2rem;
+      font-size: 0.7rem;
+    }
+
+    .bottom-nav {
+      width: calc(100% - 1rem);
+    }
+
+    .bottom-nav__link {
+      font-size: 0.62rem;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .bottom-nav__link:hover {
+      color: var(--text-accent-inverse);
+    }
+  }
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <g stroke="#B8913A" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+    <g id="corner">
+      <path d="M3 31V3h28M3 17c7 0 11-4 11-11M3 25c12 0 19-7 19-19M11 31c0-7 4-11 11-11"/>
+      <ellipse cx="12" cy="12" rx="3" ry="5" transform="rotate(45 12 12)"/>
+      <ellipse cx="23" cy="23" rx="3" ry="5" transform="rotate(45 23 23)"/>
+    </g>
+    <use href="#corner" transform="translate(100 0) scale(-1 1)"/>
+    <use href="#corner" transform="translate(0 100) scale(1 -1)"/>
+    <use href="#corner" transform="translate(100 100) scale(-1 -1)"/>
+  </g>
+</svg>
